@@ -13,7 +13,6 @@ function SearchForm() {
 	return (
 			<form className="hidden flex-grow justify-center gap-4 md:flex">
 				<div className="relative w-full max-w-lg">
-					{/* Left Button/Popover. top-0 for (top-1/2 -translate-y-1/2) */}
 					<CategoryPopover classNames="absolute top-1/2 -translate-y-1/2" />
 					{/* Input */}
 					<Input
@@ -53,7 +52,7 @@ function CategoryPopover({ classNames } : {classNames: string}) {
 			</PopoverTrigger>
 
 			<PopoverContent
-				align="start"
+				align="center"
 				className="grid w-3xl grid-cols-[repeat(auto-fill,minmax(128px,1fr))] gap-4 px-6"
 			>
 				{CATEGORY_GROUPS.map((group) => (
