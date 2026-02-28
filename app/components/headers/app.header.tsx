@@ -15,6 +15,7 @@ import type { NavbarProps } from "@/types.d.ts/navigation"
 import { defaultNavigationLinks } from "@/utils/constants"
 import { cn } from "@/utils/misc"
 import { useRouteData } from "@/utils/use-parent-data"
+import { MOBILE_BREAKPOINT } from "@/utils/hooks/use-mobile";
 
 export const AppHeader = forwardRef<HTMLElement, NavbarProps>(
 	(
@@ -38,7 +39,7 @@ export const AppHeader = forwardRef<HTMLElement, NavbarProps>(
 		const [isMobile, setIsMobile] = useState(false)
 		const containerRef = useRef<HTMLElement | null>(null)
 		// Don't show mobile nav when side open
-		const { open, setOpen } = useSidebar()
+		const { open } = useSidebar()
 		// useAccount from Authentication
 		const { userAccount } = useRouteData()
 
@@ -46,7 +47,7 @@ export const AppHeader = forwardRef<HTMLElement, NavbarProps>(
 			const checkWidth = () => {
 				if (containerRef.current) {
 					const width = containerRef.current.offsetWidth
-					setIsMobile(width < 1224 && !open) // 768px is md breakpoint
+					setIsMobile(width < MOBILE_BREAKPOINT && !open) // 768px is md breakpoint
 				}
 			}
 
@@ -87,7 +88,7 @@ export const AppHeader = forwardRef<HTMLElement, NavbarProps>(
 			>
 				{/* Mobile Menu */}
 				{isMobile && (
-					<div className="inline-flex w-full max-w-8xl items-center justify-between gap-4 px-2 py-2 sm:px-4">
+					<div className="inline-flex w-full max-w-9xl items-center justify-between gap-4 px-2 py-2 sm:px-4">
 						{/****Left Side - Mobile Logo ****/}
 						<button
 							onClick={(e) => e.preventDefault()}
@@ -124,7 +125,7 @@ export const AppHeader = forwardRef<HTMLElement, NavbarProps>(
 						</div>
 
 						{/****In the Middle - Search form ****/}
-						<div className="flex w-full items-center justify-center py-2">
+						<div className="flex w-full items-center justify-center">
 							<SearchForm />
 						</div>
 
@@ -159,5 +160,8 @@ export const AppHeader = forwardRef<HTMLElement, NavbarProps>(
 		)
 	}
 )
+
+
+
 
 AppHeader.displayName = "AppHeader"

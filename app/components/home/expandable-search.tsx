@@ -1,6 +1,5 @@
 import { Command, CommandEmpty, CommandInput, CommandList } from "cmdk"
 import { Search } from "lucide-react"
-import * as React from "react"
 import { Button } from "@/components/ui/button"
 import { Input } from "@/components/ui/input"
 import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover"
