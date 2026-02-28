@@ -11,30 +11,27 @@ import { cn } from "@/utils/misc";
 
 function SearchForm() {
 	return (
-		<>
-			{/* flex classes are for the parent container */}
-			<form className="gap-4 justify-center flex-grow hidden md:flex">
-				<div className="relative w-full max-w-md">
+			<form className="hidden flex-grow justify-center gap-4 md:flex">
+				<div className="relative w-full max-w-lg">
 					{/* Left Button/Popover. top-0 for (top-1/2 -translate-y-1/2) */}
 					<CategoryPopover classNames="absolute top-1/2 -translate-y-1/2" />
 					{/* Input */}
 					<Input
 						type="search"
 						placeholder="Search for products..."
-						className="w-full px-30 border-2 h-10  font-semibold text-lg border-y-primary focus-visible:ring-[4px]"
+						className="h-10 w-full border-2 border-y-primary px-28 font-semibold text-lg focus-visible:ring-[4px]"
 					/>
 
 					{/* Right button */}
 					<Button
 						type="submit"
-						className="absolute top-1/2 -translate-y-1/2 z-10 font-semibold text-md px-4 h-10 inline-flex items-center gap-1 rounded-l-none"
+						className="absolute top-1/2 right-0 z-10 inline-flex h-10 -translate-y-1/2 items-center gap-1 rounded-l-none px-4 font-semibold text-md"
 					>
-						<Search strokeWidth={3} className="w-4 h-4" />
+						<Search strokeWidth={3} className="h-4 w-4" />
 						<span>Search</span>
 					</Button>
 				</div>
 			</form>
-		</>
 	);
 }
 
@@ -46,27 +43,27 @@ function CategoryPopover({ classNames } : {classNames: string}) {
 				<Button
 					type="button"
 					className={cn(
-						"px-4 font-semibold text-md inline-flex items-center gap-1 rounded-r-none",
+						"inline-flex items-center gap-1 rounded-r-none px-4 font-semibold text-md",
 						classNames,
 					)}
 				>
 					<span>Category</span>
-					<ChevronDown strokeWidth={3} className="w-4 h-4" />
+					<ChevronDown strokeWidth={3} className="h-4 w-4" />
 				</Button>
 			</PopoverTrigger>
 
 			<PopoverContent
-				align="end"
-				className="w-3xl px-6 grid gap-4 grid-cols-[repeat(auto-fill,minmax(128px,1fr))]"
+				align="start"
+				className="grid w-3xl grid-cols-[repeat(auto-fill,minmax(128px,1fr))] gap-4 px-6"
 			>
 				{CATEGORY_GROUPS.map((group) => (
 					<div key={group.title}>
-						<h4 className="font-semibold text-sm mb-2">{group.title}</h4>
+						<h4 className="mb-2 font-semibold text-sm">{group.title}</h4>
 						<ul className="space-y-1">
 							{group.items.map((item) => (
 								<li
 									key={item}
-									className="text-sm text-muted-foreground hover:text-primary cursor-pointer transition-colors"
+									className="cursor-pointer text-muted-foreground text-sm transition-colors hover:text-primary"
 								>
 									{item}
 								</li>
