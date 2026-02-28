@@ -15,7 +15,7 @@ export default function HeroCarousel() {
 	const [carouselAPI, setCarouselAPI] = useState(null);
 	const [selectedIndex, setSelectedIndex] = useState(0);
 	const [scrollSnaps, setScrollSnaps] = useState<number[]>([]);
-	const {isPlaying, setIsPlaying} = useAutoplay(carouselAPI);
+	const { isPlaying } = useAutoplay(carouselAPI);
 
 	const autoplay = useRef(
 		Autoplay(

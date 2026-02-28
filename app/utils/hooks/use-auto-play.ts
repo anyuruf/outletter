@@ -1,6 +1,7 @@
 import { useEffect,  useState } from "react";
 
-export function useAutoplay(carouselApi: any ) {
+
+export function useAutoplay(carouselApi :any ) {
     const [isPlaying, setIsPlaying] = useState(true);
 
     useEffect(() => {
