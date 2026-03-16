@@ -19,6 +19,7 @@ const AppLayout = () => {
 	return (
 		<div className="flex min-h-dvh w-full">
 			<SidebarProvider defaultOpen={false}>
+				<AppHeader />
 				<Sidebar>
 					<SidebarHeader className="p-0 gap-0">
 						{/********* Overlay for Logo to have same background as the one in the AppHeader ******/}
@@ -28,7 +29,6 @@ const AppLayout = () => {
 					</SidebarHeader>
 				</Sidebar>
 				<div className="flex flex-1 flex-col">
-					<AppHeader />
 					<main className="mx-auto size-full max-w-7xl flex-1 px-2 py-0 sm:px-4">
 						{/* Main content */}
 						<section className="grid-cols col-start-1 row-start-2 grid gap-10">
