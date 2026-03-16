@@ -1,7 +1,7 @@
 // @/app/routes/index.tsx
 
-import DashboardPage from "@/routes/dashboard"
+import AppLayout from "@/components/backHeader"
 
 export default function OutletIndex() {
-	return <DashboardPage />
+	return <AppLayout />
 }

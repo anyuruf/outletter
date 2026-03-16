@@ -3,6 +3,7 @@ import { createThemeSessionResolver } from "remix-themes"
 import { getOptionalUserAccount } from "@/middleware/context-storage"
 
 // You can default to 'development' if process.env.NODE_ENV is not set
+// biome-ignore lint/style/noProcessEnv: <explanation>
 const isProduction = process.env.NODE_ENV === "production"
 
 const themeSessionStorage = createCookieSessionStorage({
@@ -12,11 +13,12 @@ const themeSessionStorage = createCookieSessionStorage({
 		httpOnly: true,
 		sameSite: "lax",
 		// Todo enable env variable
-		secrets: [String(process.env.THEME_SESSION_SECRET)],
+		// biome-ignore lint/style/noProcessEnv: <explanation>
+				secrets: [String(process.env.THEME_SESSION_SECRET)],
 		// Set domain and secure only if in production
 		...(isProduction
 			? { domain: "https://outlet.com", secure: true }
-			: { domain: "https://outlet.com", secure: false }),
+			: {}),
 	},
 })
 
