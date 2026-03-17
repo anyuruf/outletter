@@ -1,15 +1,15 @@
-import { useEffect, useState } from "react";
-import { Switch } from '@/components/ui/switch'
-import { MoonIcon, SunMediumIcon } from "lucide-react";
-import { Theme, useTheme } from "remix-themes";
+import { MoonIcon, SunMediumIcon } from "lucide-react"
+import { useEffect, useState } from "react"
+import { Theme, useTheme } from "remix-themes"
+import { Switch } from "@/components/ui/switch"
 
 const ThemeSwitch = () => {
-	const [theme, setTheme] = useTheme();
-	const [checked, setChecked] = useState(theme === Theme.DARK);
+	const [theme, setTheme] = useTheme()
+	const [checked, setChecked] = useState(theme === Theme.DARK)
 
 	useEffect(() => {
-		setTheme(checked ? Theme.DARK : Theme.LIGHT);
-	}, [checked, setTheme]);
+		setTheme(checked ? Theme.DARK : Theme.LIGHT)
+	}, [checked, setTheme])
 
 	return (
 		<Switch
@@ -25,7 +25,7 @@ const ThemeSwitch = () => {
 			onCheckedChange={setChecked}
 			thumbClassName="h-5 w-5 data-[state=checked]:translate-x-4"
 		/>
-	);
+	)
 }
 
-export default ThemeSwitch;
+export default ThemeSwitch

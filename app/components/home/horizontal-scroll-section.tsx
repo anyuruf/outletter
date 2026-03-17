@@ -15,8 +15,8 @@ export default function HorizontalScrollSection() {
 					className="grid w-full max-w-7xl"
 				>
 					<CarouselContent>
-						{featuredProducts.map((prod, index) => (
-							<CarouselItem key={prod.id} className="basis-1/2 md:basis-1/6 lg:basis-1/8">
+						{featuredProducts.map((prod, _index) => (
+							<CarouselItem key={prod.id} className="basis-1/2 xs:basis-1/3 sm:basis-1/4 md:basis-1/6 lg:basis-1/8">
 								<SlimProductCard key={prod.id} title={prod.title} imgUrl={prod.imgUrl} description={prod.description} />
 							</CarouselItem>
 						))}

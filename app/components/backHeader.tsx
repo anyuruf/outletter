@@ -1,30 +1,21 @@
-import {
-	FacebookIcon,
-	InstagramIcon,
-	LinkedinIcon,
-	TwitterIcon,
-} from "lucide-react";
-import { AppHeader } from "@/components/headers/app.header";
-import OutletLogoSVG from "@/components/headers/outlet.logo.svg";
-import HeroCarousel from "@/components/home/hero-carousel";
-import HorizontalScrollSection from "@/components/home/horizontal-scroll-section";
-import PopularGridSection from "@/components/home/popular-grid-section";
-import {
-	Sidebar,
-	SidebarHeader,
-	SidebarProvider,
-} from "@/components/ui/sidebar";
+import { FacebookIcon, InstagramIcon, LinkedinIcon, TwitterIcon } from "lucide-react"
+import { AppHeader } from "@/components/headers/app.header"
+import OutletLogoSVG from "@/components/headers/outlet.logo.svg"
+import HeroCarousel from "@/components/home/hero-carousel"
+import HorizontalScrollSection from "@/components/home/horizontal-scroll-section"
+import PopularGridSection from "@/components/home/popular-grid-section"
+import { Sidebar, SidebarHeader, SidebarProvider } from "@/components/ui/sidebar"
 
 const AppLayout = () => {
 	return (
-		<div className="flex min-h-dvh w-full">
+		<div className="flex min-h-dvh w-full flex-col">
+			<AppHeader />
 			<SidebarProvider defaultOpen={false}>
-				<AppHeader />
 				<Sidebar>
-					<SidebarHeader className="p-0 gap-0">
+					<SidebarHeader className="gap-0 p-0">
 						{/********* Overlay for Logo to have same background as the one in the AppHeader ******/}
-						<div className="flex item-center z-53 bg-background/95 backdrop-blur supports-[backdrop-filter]:bg-background/60 border-b justify-left px-12 py-4">
-							<OutletLogoSVG className="h-8"/>
+						<div className="item-center justify-left z-53 flex border-b bg-background/95 px-12 py-4 backdrop-blur supports-[backdrop-filter]:bg-background/60">
+							<OutletLogoSVG className="h-8" />
 						</div>
 					</SidebarHeader>
 				</Sidebar>
@@ -65,7 +56,7 @@ const AppLayout = () => {
 				</div>
 			</SidebarProvider>
 		</div>
-	);
-};
+	)
+}
 
-export default AppLayout;
+export default AppLayout

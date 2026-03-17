@@ -1,20 +1,16 @@
 // Replace react-vite with the name of your framework
 import type { Meta, StoryObj } from "@storybook/react-vite"
+import { ThemeProvider } from "remix-themes"
 import { toast } from "sonner"
 import { action } from "storybook/actions"
 import { expect, userEvent, waitFor, within } from "storybook/test"
-
-
+import { withReactContext } from "storybook-react-context"
 import { Button } from "@/components/ui/button"
 import { Toaster } from "@/components/ui/sonner"
-import { withReactContext } from 'storybook-react-context';
-import {ThemeProvider} from "remix-themes";
-
 
 /**
  * An opinionated toast component for React.
  */
-
 
 const meta: Meta<typeof Toaster> = {
 	title: "ui/Sonner",
@@ -47,7 +43,6 @@ const meta: Meta<typeof Toaster> = {
 	),
 } satisfies Meta<typeof Toaster>
 
-
 type Story = StoryObj<typeof meta>
 
 /**
@@ -57,9 +52,9 @@ export default {
 	decorators: [withReactContext],
 	parameters: {
 		reactContext: {
-			context: ThemeProvider
-		}
-	}
+			context: ThemeProvider,
+		},
+	},
 }
 
 export const ShouldShowToast: Story = {
