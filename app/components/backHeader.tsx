@@ -10,15 +10,6 @@ const AppLayout = () => {
 	return (
 		<div className="flex min-h-dvh w-full flex-col">
 			<AppHeader />
-			<SidebarProvider defaultOpen={false}>
-				<Sidebar>
-					<SidebarHeader className="gap-0 p-0">
-						{/********* Overlay for Logo to have same background as the one in the AppHeader ******/}
-						<div className="item-center justify-left z-53 flex border-b bg-background/95 px-12 py-4 backdrop-blur supports-[backdrop-filter]:bg-background/60">
-							<OutletLogoSVG className="h-8" />
-						</div>
-					</SidebarHeader>
-				</Sidebar>
 				<div className="flex flex-1 flex-col">
 					<main className="mx-auto size-full max-w-7xl flex-1 px-2 py-0 sm:px-4">
 						{/* Main content */}
@@ -54,7 +45,6 @@ const AppLayout = () => {
 						</div>
 					</footer>
 				</div>
-			</SidebarProvider>
 		</div>
 	)
 }
