@@ -2,7 +2,7 @@ import type * as React from "react"
 import OutletLogoSvg from "@/components/headers/outlet.logo.svg"
 import { Sidebar, SidebarHeader, SidebarProvider } from "@/components/ui/sidebar"
 
-export const AppSidebar = ({ className, children, ...props }: React.ComponentProps<"div">) => {
+export const AppSidebar = ({ className, children}: React.ComponentProps<"div">) => {
 	return (
 		<div className="flex min-h-dvh w-full">
 			<SidebarProvider defaultOpen={false}>
