@@ -14,11 +14,9 @@ const themeSessionStorage = createCookieSessionStorage({
 		sameSite: "lax",
 		// Todo enable env variable
 		// biome-ignore lint/style/noProcessEnv: <explanation>
-				secrets: [String(process.env.THEME_SESSION_SECRET)],
+		secrets: [String(process.env.THEME_SESSION_SECRET)],
 		// Set domain and secure only if in production
-		...(isProduction
-			? { domain: "https://outlet.com", secure: true }
-			: {}),
+		...(isProduction ? { domain: "https://outlet.com", secure: true } : {}),
 	},
 })
 

@@ -10,12 +10,11 @@ import DesktopNav from "@/components/shadcn-studio/blocks/desktop-nav"
 import MobilePopNav from "@/components/shadcn-studio/blocks/mobile-pop-nav"
 import ThemeSwitch from "@/components/theme/switch-toggle"
 import { Button } from "@/components/ui/button"
-import { SidebarTrigger, useSidebar } from "@/components/ui/sidebar"
 import type { NavbarProps } from "@/types.d.ts/navigation"
 import { defaultNavigationLinks } from "@/utils/constants"
+import { MOBILE_BREAKPOINT } from "@/utils/hooks/use-mobile"
 import { cn } from "@/utils/misc"
 import { useRouteData } from "@/utils/use-parent-data"
-import { MOBILE_BREAKPOINT } from "@/utils/hooks/use-mobile";
 
 export const AppHeader = forwardRef<HTMLElement, NavbarProps>(
 	(
@@ -38,8 +37,6 @@ export const AppHeader = forwardRef<HTMLElement, NavbarProps>(
 	) => {
 		const [isMobile, setIsMobile] = useState(false)
 		const containerRef = useRef<HTMLElement | null>(null)
-		// Don't show mobile nav when side open
-		const { open } = useSidebar()
 		// useAccount from Authentication
 		const { userAccount } = useRouteData()
 
@@ -47,7 +44,7 @@ export const AppHeader = forwardRef<HTMLElement, NavbarProps>(
 			const checkWidth = () => {
 				if (containerRef.current) {
 					const width = containerRef.current.offsetWidth
-					setIsMobile(width < MOBILE_BREAKPOINT && !open) // 768px is md breakpoint
+					setIsMobile(width < MOBILE_BREAKPOINT) // 768px is md breakpoint
 				}
 			}
 
@@ -61,7 +58,7 @@ export const AppHeader = forwardRef<HTMLElement, NavbarProps>(
 			return () => {
 				resizeObserver.disconnect()
 			}
-		}, [open])
+		}, [])
 
 		// Combine refs
 		const combinedRef = useCallback(
@@ -90,12 +87,12 @@ export const AppHeader = forwardRef<HTMLElement, NavbarProps>(
 				{isMobile && (
 					<div className="inline-flex w-full max-w-9xl items-center justify-between gap-4 px-2 py-2 sm:px-4">
 						{/****Left Side - Mobile Logo ****/}
-						<button
+						<Button
 							onClick={(e) => e.preventDefault()}
 							className="flex cursor-pointer items-center px-2 text-primary transition-colors hover:text-primary/90"
 						>
 							{logo}
-						</button>
+						</Button>
 
 						{/****Right Side - Mobile Menu Search ****/}
 						<div className="inline-flex items-center gap-1 md:gap-2">
@@ -110,16 +107,7 @@ export const AppHeader = forwardRef<HTMLElement, NavbarProps>(
 					<div className="my-4 inline-flex w-full max-w-9xl items-center justify-between gap-2 px-2 sm:px-4">
 						{/****Left Side - Desktop Logo ****/}
 						<div className="inline-flex items-center justify-between gap-3">
-							{!open && (
-								<button
-									onClick={(e) => e.preventDefault()}
-									className="flex cursor-pointer items-center px-2 text-primary transition-colors hover:text-primary/90"
-								>
-									{logo}
-								</button>
-							)}
-							<SidebarTrigger className="[&_svg]:!size-4" />
-
+							{logo}
 							{/* Navigation menu */}
 							<DesktopNav navigationLinks={navigationLinks} />
 						</div>
@@ -160,8 +148,5 @@ export const AppHeader = forwardRef<HTMLElement, NavbarProps>(
 		)
 	}
 )
-
-
-
 
 AppHeader.displayName = "AppHeader"

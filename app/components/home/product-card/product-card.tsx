@@ -3,7 +3,6 @@ import { ArrowRight, PhoneForwarded } from "lucide-react"
 import { useEffect, useRef } from "react"
 import { BounceButton } from "@/components/shadcn-studio/BounceButton/BounceButton"
 import { Badge } from "@/components/ui/badge"
-import { Button } from "@/components/ui/button"
 import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from "@/components/ui/card"
 import { additionalDescription } from "@/constants/carouselProducts"
 
