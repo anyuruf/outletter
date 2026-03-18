@@ -5,12 +5,12 @@ import { Badge } from "@/components/ui/badge"
 import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from "@/components/ui/card"
 
 interface SlimProductCardProps {
-	title: string;
-	imgUrl: string;
-	description: string;
+	title: string
+	imgUrl: string
+	description: string
 }
 
-const SlimProductCard = ({ title, imgUrl, description } : SlimProductCardProps) => {
+const SlimProductCard = ({ title, imgUrl, description }: SlimProductCardProps) => {
 	return (
 		<Card className="grid max-w-sm grid-cols-subgrid border-0">
 			<CardHeader className="space-y-2 px-3">

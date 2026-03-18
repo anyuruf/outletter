@@ -10,41 +10,41 @@ const AppLayout = () => {
 	return (
 		<div className="flex min-h-dvh w-full flex-col">
 			<AppHeader />
-				<div className="flex flex-1 flex-col">
-					<main className="mx-auto size-full max-w-7xl flex-1 px-2 py-0 sm:px-4">
-						{/* Main content */}
-						<section className="grid-cols col-start-1 row-start-2 grid gap-10">
-							<HeroCarousel />
-							<HorizontalScrollSection />
-							<PopularGridSection />
-						</section>
-					</main>
-					<footer>
-						<div className="mx-auto flex size-full max-w-7xl items-center justify-between gap-3 px-4 py-3 text-muted-foreground max-sm:flex-col sm:gap-6 sm:px-6">
-							<p className="text-balance text-sm max-sm:text-center">
-								{`©${new Date().getFullYear()}`}{" "}
-								<a href="#" className="text-primary">
-									Shadcn/studio
-								</a>
-								, Made for better web design
-							</p>
-							<div className="flex items-center gap-5">
-								<a href="#">
-									<FacebookIcon className="size-4" />
-								</a>
-								<a href="#">
-									<InstagramIcon className="size-4" />
-								</a>
-								<a href="#">
-									<LinkedinIcon className="size-4" />
-								</a>
-								<a href="#">
-									<TwitterIcon className="size-4" />
-								</a>
-							</div>
+			<div className="flex flex-1 flex-col">
+				<main className="mx-auto size-full max-w-7xl flex-1 px-2 py-0 sm:px-4">
+					{/* Main content */}
+					<section className="grid-cols col-start-1 row-start-2 grid gap-10">
+						<HeroCarousel />
+						<HorizontalScrollSection />
+						<PopularGridSection />
+					</section>
+				</main>
+				<footer>
+					<div className="mx-auto flex size-full max-w-7xl items-center justify-between gap-3 px-4 py-3 text-muted-foreground max-sm:flex-col sm:gap-6 sm:px-6">
+						<p className="text-balance text-sm max-sm:text-center">
+							{`©${new Date().getFullYear()}`}{" "}
+							<a href="#" className="text-primary">
+								Shadcn/studio
+							</a>
+							, Made for better web design
+						</p>
+						<div className="flex items-center gap-5">
+							<a href="#">
+								<FacebookIcon className="size-4" />
+							</a>
+							<a href="#">
+								<InstagramIcon className="size-4" />
+							</a>
+							<a href="#">
+								<LinkedinIcon className="size-4" />
+							</a>
+							<a href="#">
+								<TwitterIcon className="size-4" />
+							</a>
 						</div>
-					</footer>
-				</div>
+					</div>
+				</footer>
+			</div>
 		</div>
 	)
 }
